@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "container-security-scanner"
+version = "0.1.0"
+description = "Runtime container security scanner for Docker environments"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "docker>=7.0.0",
+  "click>=8.1.7",
+  "rich>=13.7.1",
+]
+
+[project.optional-dependencies]
+web = [
+  "flask>=3.0.0",
+]
+
+[project.scripts]
+container-security-scanner = "container_security_scanner.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
